@@ -70,15 +70,15 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="92dp"
                 android:layout_marginTop="12dp" android:orientation="horizontal">
-                <Button android:id="@+id/quickFilesBtn" style="@style/QuickCard"
+                <Button android:id="@+id/quickFilesBtn" style="@style/QuickCard" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
                     android:drawableTop="@drawable/ic_folder_white_48dp" android:text="@string/local_files" />
-                <Button android:id="@+id/urlBtn" style="@style/QuickCard"
+                <Button android:id="@+id/urlBtn" style="@style/QuickCard" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
                     android:layout_marginStart="10dp" android:drawableTop="@drawable/ic_link_48dp"
                     android:text="@string/action_open_url" />
-                <Button android:id="@+id/recentsQuickBtn" style="@style/QuickCard"
+                <Button android:id="@+id/recentsQuickBtn" style="@style/QuickCard" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
                     android:layout_marginStart="10dp" android:drawableTop="@drawable/ic_history_24dp"
                     android:text="@string/recents" />
-                <Button android:id="@+id/configBtn" style="@style/QuickCard"
+                <Button android:id="@+id/configBtn" style="@style/QuickCard" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
                     android:layout_marginStart="10dp" android:drawableTop="@drawable/ic_settings_black_24dp"
                     android:text="@string/action_settings" />
             </LinearLayout>
