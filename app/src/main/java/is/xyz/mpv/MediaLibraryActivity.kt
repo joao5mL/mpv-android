@@ -1,4 +1,4 @@
-package is.xyz.mpv
+package `is`.xyz.mpv
 
 import android.Manifest
 import android.content.Intent
@@ -207,6 +207,7 @@ class MediaLibraryActivity : AppCompatActivity() {
 
         loadLibrary()
         requestMissingPermissions()
+        if (intent.getBooleanExtra("focus_search", false)) toggleSearch(true)
     }
 
     override fun onDestroy() {

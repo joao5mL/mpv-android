@@ -54,14 +54,6 @@
         <item name="android:navigationBarColor">@color/amoled_nav</item>
         <item name="toolbarStyle">@style/AppTheme.Toolbar.Style</item>
         <item name="alertDialogTheme">@style/AppTheme.Preference.AlertDialog</item>
-        <item name="preferenceTheme">@style/AppTheme.PreferenceTheme</item>
-    </style>
-    <style name="AppTheme.PreferenceTheme" parent="@style/PreferenceThemeOverlay.v14.Material">
-        <item name="preferenceFragmentCompatStyle">@style/AppTheme.PreferenceFragment</item>
-    </style>
-    <style name="AppTheme.PreferenceFragment" parent="@style/PreferenceFragment.Material">
-        <item name="android:divider">@drawable/bg_pref_divider</item>
-        <item name="android:dividerHeight">1dp</item>
     </style>
     <style name="AppTheme.Toolbar.Style" parent="Widget.Material3.Toolbar">
         <item name="android:background">@color/amoled_bg</item>

@@ -1,4 +1,4 @@
-package is.xyz.mpv
+package `is`.xyz.mpv
 
 import android.app.Activity
 import android.content.Intent
@@ -13,7 +13,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import is.xyz.mpv.preferences.PreferenceActivity
+import `is`.xyz.mpv.preferences.PreferenceActivity
 
 /**
  * Barra de navegação inferior do tema premium (OLED + roxo elétrico).
