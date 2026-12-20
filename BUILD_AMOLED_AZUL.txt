@@ -1,0 +1,4 @@
+Edicao AMOLED azul do mpv-android (fork pessoal).
+Interface escura AMOLED com azul no lugar do roxo.
+Build pelo GitHub Actions: artifact mpv-android-arm64-v8a.
+Codigo original sob licenca MIT, credito mantido.
