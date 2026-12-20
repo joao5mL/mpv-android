@@ -32,5 +32,5 @@
             </HorizontalScrollView>
         </LinearLayout>
     </ScrollView>
-    <include layout="@layout/bottom_nav_home" />
+    <include android:id="@+id/bottomNav" layout="@layout/bottom_nav_home" />
 </LinearLayout>

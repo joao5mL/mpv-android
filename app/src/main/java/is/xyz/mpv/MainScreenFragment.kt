@@ -102,11 +102,11 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
                 create().show()
             }
         }
-        binding.filepickerBtn.setOnClickListener {
+        binding.bottomNav.filepickerBtn.setOnClickListener {
             saveChoice("file")
             startActivity(Intent(context, MediaLibraryActivity::class.java))
         }
-        binding.filepickerBtn.setOnLongClickListener {
+        binding.bottomNav.filepickerBtn.setOnLongClickListener {
             val i = Intent(context, FilePickerActivity::class.java)
             i.putExtra("skip", FilePickerActivity.FILE_PICKER)
             i.putExtra("allow_dir", true)
@@ -118,15 +118,15 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         binding.seeAllBtn.setOnClickListener {
             startActivity(Intent(context, MediaLibraryActivity::class.java))
         }
-        binding.homeBtn.setOnClickListener { }
+        binding.bottomNav.homeBtn.setOnClickListener { }
         renderRecents()
-        binding.settingsBtn.setOnClickListener {
+        binding.bottomNav.settingsBtn.setOnClickListener {
             saveChoice("") // will reset
             startActivity(Intent(context, PreferenceActivity::class.java))
         }
 
         if (BuildConfig.DEBUG) {
-            binding.settingsBtn.setOnLongClickListener { showDebugMenu(); true }
+            binding.bottomNav.settingsBtn.setOnLongClickListener { showDebugMenu(); true }
         }
 
         onConfigurationChanged(view.resources.configuration)
@@ -213,7 +213,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
                 filePickerLauncher.launch(i)
             }
             "url" -> binding.urlBtn.callOnClick()
-            "file" -> binding.filepickerBtn.callOnClick()
+            "file" -> binding.bottomNav.filepickerBtn.callOnClick()
         }
     }
 
