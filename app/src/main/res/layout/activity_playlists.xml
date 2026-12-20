@@ -117,7 +117,7 @@
             android:layout_height="match_parent"
             android:background="@android:color/transparent"
             android:clipToPadding="false"
-            android:divider="#2A153F"
+            android:divider="@color/amoled_border"
             android:dividerHeight="1dp"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
