@@ -258,11 +258,11 @@ class MediaLibraryActivity : AppCompatActivity() {
         val sizeCol = MediaStore.MediaColumns.SIZE
         val addedCol = MediaStore.MediaColumns.DATE_ADDED
         val mimeCol = MediaStore.MediaColumns.MIME_TYPE
-        val durationCol = if (video) MediaStore.Video.Media.DURATION else MediaStore.Audio.Media.DURATION
+        val durationCol = "duration"
         val pathCol = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            MediaStore.MediaColumns.RELATIVE_PATH
+            "relative_path"
         } else {
-            @Suppress("DEPRECATION") MediaStore.MediaColumns.DATA
+            "_data"
         }
         val projection = mutableListOf(idCol, nameCol, sizeCol, addedCol, mimeCol, durationCol, pathCol)
         if (video) {
@@ -376,14 +376,14 @@ class MediaLibraryActivity : AppCompatActivity() {
 
     private fun videoPermission(): String =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            Manifest.permission.READ_MEDIA_VIDEO
+            "android.permission.READ_MEDIA_VIDEO"
         } else {
             Manifest.permission.READ_EXTERNAL_STORAGE
         }
 
     private fun audioPermission(): String =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            Manifest.permission.READ_MEDIA_AUDIO
+            "android.permission.READ_MEDIA_AUDIO"
         } else {
             Manifest.permission.READ_EXTERNAL_STORAGE
         }
