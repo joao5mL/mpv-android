@@ -412,13 +412,7 @@ class PlaylistsActivity : AppCompatActivity() {
                     layoutParams = ListView.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT
-                    ).apply {
-                        // Respiro entre cartões sem precisar de divider.
-                        topMargin = dp(4)
-                        bottomMargin = dp(4)
-                        marginStart = dp(8)
-                        marginEnd = dp(8)
-                    }
+                    )
                     addView(title)
                     addView(subtitle)
                 }
