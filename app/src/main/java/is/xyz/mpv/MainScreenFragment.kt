@@ -298,7 +298,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
             frame.addView(thumb); frame.addView(duration); frame.addView(menu)
             Thread {
                 try {
-                    if (android.os.Build.VERSION.SDK_INT >= 29 && e.path.startsWith("content://")) {
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q && e.path.startsWith("content://")) {
                         val bmp = ctx.contentResolver.loadThumbnail(
                             Uri.parse(e.path), android.util.Size(480, 270), null)
                         thumb.post { thumb.setImageBitmap(bmp); thumb.imageTintList = null }

@@ -684,7 +684,7 @@ class MediaLibraryActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle(R.string.sort_media)
             .setSingleChoiceItems(labels, sort.ordinal) { dialog, which ->
-                sort = Sort.values()[which]
+                sort = Sort.entries[which]
                 applyDisplay()
                 dialog.dismiss()
             }
