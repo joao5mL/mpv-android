@@ -74,7 +74,8 @@ elif [ "$1" = "install" ]; then
 	exit 0
 elif [ "$1" = "build" ]; then
 	# run build
-	:
+	exec > >(tee /tmp/ci-build.log) 2>&1
+	trap 'rc=$?; sleep 2; if [ $rc -ne 0 ]; then grep -E "error:|FAILED|FAILURE|What went wrong|Execution failed|^e: |Unresolved|not found" /tmp/ci-build.log | tail -30 | while IFS= read -r l; do echo "::error::$l"; done; tail -25 /tmp/ci-build.log | while IFS= read -r l; do echo "::error::TAIL $l"; done; fi' EXIT
 else
 	exit 1
 fi
