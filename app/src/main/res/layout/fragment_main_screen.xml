@@ -1,85 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="24dp">
-
-    <ImageView
-        android:id="@+id/logo"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="3"
-        android:contentDescription="@string/mpv_activity"
-        app:srcCompat="@drawable/mpv_logo" />
-
-    <!-- FIXME this could look better -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="2"
-        android:gravity="center"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/docBtn"
-            style="@style/Widget.AppCompat.Button.Colored"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:drawableTop="@drawable/ic_file_open_48dp"
-            android:text="@string/action_open_doc_tree"
-            android:textColor="@android:color/primary_text_dark" />
-
-        <Button
-            android:id="@+id/urlBtn"
-            style="@style/Widget.AppCompat.Button.Colored"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:drawableTop="@drawable/ic_link_48dp"
-            android:text="@string/action_open_url"
-            android:textColor="@android:color/primary_text_dark" />
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="2"
-        android:gravity="center"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/filepickerBtn"
-            style="@style/Widget.AppCompat.Button.Colored"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:drawableTop="@drawable/ic_folder_white_48dp"
-            android:text="@string/file_picker_old"
-            android:textColor="@android:color/primary_text_dark" />
-
-        <Button
-            android:id="@+id/settingsBtn"
-            style="@style/Widget.AppCompat.Button.Colored"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:drawableTop="@drawable/ic_settings_black_48dp"
-            android:text="@string/action_settings"
-            android:textColor="@android:color/primary_text_dark" />
-
-    </LinearLayout>
-
-    <androidx.appcompat.widget.SwitchCompat
-        android:id="@+id/switch1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:text="@string/option_remember_choice"
-        app:showText="false" />
-
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/amoled_bg" android:orientation="vertical">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="36dp" android:layout_height="36dp" android:contentDescription="@string/mpv_activity" app:srcCompat="@drawable/mpv_logo" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:text="@string/mpv_activity" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" />
+                <ImageView android:layout_width="28dp" android:layout_height="28dp" android:contentDescription="@string/search_media" app:srcCompat="@drawable/ic_search_24dp" app:tint="@color/text_primary" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:background="@drawable/bg_card_hero" android:gravity="center_horizontal" android:orientation="vertical" android:padding="28dp">
+                <ImageView android:id="@+id/logo" android:layout_width="150dp" android:layout_height="150dp" android:contentDescription="@string/mpv_activity" app:srcCompat="@drawable/mpv_logo" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/media_player" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
+                <Button android:id="@+id/docBtn" android:layout_width="0dp" android:layout_height="118dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:background="@drawable/bg_card" android:drawableTop="@drawable/ic_file_open_48dp" android:drawableTint="@color/accent" android:gravity="start|center_vertical" android:padding="18dp" android:text="@string/open_file_card" android:textAlignment="viewStart" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="17sp" />
+                <Button android:id="@+id/urlBtn" android:layout_width="0dp" android:layout_height="118dp" android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/bg_card" android:drawableTop="@drawable/ic_link_48dp" android:drawableTint="@color/accent" android:gravity="start|center_vertical" android:padding="18dp" android:text="@string/action_open_url" android:textAlignment="viewStart" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="17sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_card" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="18dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/option_remember_choice" android:textColor="@color/text_primary" android:textSize="16sp" />
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/switch1" android:layout_width="wrap_content" android:layout_height="64dp" app:showText="false" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/recents" android:textColor="@color/text_primary" android:textSize="22sp" android:textStyle="bold" />
+                <Button android:id="@+id/seeAllBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@android:color/transparent" android:text="@string/see_all" android:textAllCaps="false" android:textColor="@color/accent" android:textSize="15sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/recentsEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/nothing_watched" android:textColor="@color/text_muted" android:textSize="15sp" />
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:scrollbars="none">
+                <LinearLayout android:id="@+id/recentsContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+            </HorizontalScrollView>
+        </LinearLayout>
+    </ScrollView>
+    <include layout="@layout/bottom_nav_home" />
 </LinearLayout>

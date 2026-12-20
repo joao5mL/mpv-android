@@ -124,4 +124,21 @@
     <!-- File picker -->
     <string name="nnf_name">Nome</string>
     <string name="nnf_permission_external_write_denied">Permissão de acesso ao sistema de arquivos negada</string>
+    <string name="nav_home">Início</string>
+    <string name="nav_media">Mídias</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="media_player">Reprodutor de Mídia</string>
+    <string name="open_file_card">Abrir Arquivo</string>
+    <string name="browse_device">Navegar pelo dispositivo</string>
+    <string name="stream_link">Transmitir fluxo ou link</string>
+    <string name="recents">Recentes</string>
+    <string name="see_all">Ver todos</string>
+    <string name="nothing_watched">Nada assistido ainda</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_downloads">Downloads</string>
+    <string name="filter_movies">Filmes</string>
+    <string name="filter_series">Séries</string>
+    <string name="filter_music">Música</string>
+    <string name="no_media_found">Nenhuma mídia encontrada neste aparelho</string>
+    <string name="search_media">Buscar mídia</string>
 </resources>

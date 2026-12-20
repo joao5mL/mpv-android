@@ -737,7 +737,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             }
 
             val insetsController = WindowCompat.getInsetsController(window, window.decorView)
-            insetsController.show(WindowInsetsCompat.Type.navigationBars())
+            insetsController.show(WindowInsetsCompat.Type.systemBars())
         }
 
         // add a new callback to hide the controls once again

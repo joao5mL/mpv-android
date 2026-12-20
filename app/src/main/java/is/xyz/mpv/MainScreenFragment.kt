@@ -104,13 +104,22 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         }
         binding.filepickerBtn.setOnClickListener {
             saveChoice("file")
+            startActivity(Intent(context, MediaLibraryActivity::class.java))
+        }
+        binding.filepickerBtn.setOnLongClickListener {
             val i = Intent(context, FilePickerActivity::class.java)
             i.putExtra("skip", FilePickerActivity.FILE_PICKER)
             i.putExtra("allow_dir", true)
             if (lastPath != "")
                 i.putExtra("default_path", lastPath)
             filePickerLauncher.launch(i)
+            true
         }
+        binding.seeAllBtn.setOnClickListener {
+            startActivity(Intent(context, MediaLibraryActivity::class.java))
+        }
+        binding.homeBtn.setOnClickListener { }
+        renderRecents()
         binding.settingsBtn.setOnClickListener {
             saveChoice("") // will reset
             startActivity(Intent(context, PreferenceActivity::class.java))
@@ -154,6 +163,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         }
         firstRun = false
         returningFromPlayer = false
+        if (::binding.isInitialized) renderRecents()
     }
 
     private fun saveChoice(type: String, data: String? = null) {
@@ -207,7 +217,50 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         }
     }
 
+    private fun renderRecents() {
+        val ctx = context ?: return
+        val items = Recents.load(ctx)
+        binding.recentsEmpty.isVisible = items.isEmpty()
+        binding.recentsContainer.removeAllViews()
+        val d = resources.displayMetrics.density
+        for (e in items) {
+            val card = android.widget.LinearLayout(ctx).apply {
+                orientation = android.widget.LinearLayout.VERTICAL
+                setBackgroundResource(R.drawable.bg_card)
+                setPadding((12*d).toInt(), (12*d).toInt(), (12*d).toInt(), (12*d).toInt())
+                layoutParams = android.widget.LinearLayout.LayoutParams((168*d).toInt(),
+                    android.widget.LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = (12*d).toInt() }
+                setOnClickListener { playFile(e.path) }
+            }
+            val thumb = android.widget.ImageView(ctx).apply {
+                layoutParams = android.widget.LinearLayout.LayoutParams(
+                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT, (92*d).toInt())
+                scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+                setBackgroundColor(0xFF121E2E.toInt())
+                setImageResource(R.drawable.ic_play_arrow_black_24dp)
+            }
+            if (android.os.Build.VERSION.SDK_INT >= 29 && e.path.startsWith("content://")) {
+                Thread {
+                    try {
+                        val bmp = ctx.contentResolver.loadThumbnail(
+                            Uri.parse(e.path), android.util.Size(480, 270), null)
+                        thumb.post { thumb.setImageBitmap(bmp) }
+                    } catch (_: Exception) { }
+                }.start()
+            }
+            val title = android.widget.TextView(ctx).apply {
+                text = e.title; maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END
+                setTextColor(0xFFFFFFFF.toInt()); textSize = 14f
+                setPadding(0, (8*d).toInt(), 0, 0)
+            }
+            card.addView(thumb); card.addView(title)
+            binding.recentsContainer.addView(card)
+        }
+    }
+
     private fun playFile(filepath: String) {
+        Recents.save(requireContext(), filepath,
+            filepath.substringAfterLast('/').substringAfterLast("%2F").ifEmpty { filepath })
         val i: Intent
         if (filepath.startsWith("content://")) {
             i = Intent(Intent.ACTION_VIEW, Uri.parse(filepath))
