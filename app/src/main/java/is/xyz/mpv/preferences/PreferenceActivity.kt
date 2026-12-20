@@ -7,6 +7,9 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.ImageButton
+import android.widget.TextView
+import android.view.Gravity
 import android.graphics.Color
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -24,6 +27,7 @@ class PreferenceActivity : AppCompatActivity(),
     PreferenceFragmentCompat.OnPreferenceStartFragmentCallback,
     SharedPreferences.OnSharedPreferenceChangeListener, FragmentManager.OnBackStackChangedListener {
     private lateinit var preferences: SharedPreferences
+    private lateinit var headerTitle: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,9 +49,38 @@ class PreferenceActivity : AppCompatActivity(),
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }
+        val density = resources.displayMetrics.density
+        headerTitle = TextView(this).apply {
+            text = getString(R.string.title_activity_settings)
+            setTextColor(Color.WHITE)
+            textSize = 20f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        }
+        val backButton = ImageButton(this).apply {
+            setImageResource(android.R.drawable.ic_menu_revert)
+            imageTintList = android.content.res.ColorStateList.valueOf(Color.WHITE)
+            setBackgroundColor(Color.TRANSPARENT)
+            contentDescription = getString(R.string.back)
+            layoutParams = LinearLayout.LayoutParams(
+                (48 * density).toInt(), (48 * density).toInt())
+            setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        }
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding((4 * density).toInt(), (6 * density).toInt(),
+                (16 * density).toInt(), (6 * density).toInt())
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            addView(backButton)
+            addView(headerTitle)
+        }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.parseColor("#050507"))
+            addView(header)
             addView(frameLayout)
             addView(navContainer)
         }
@@ -72,6 +105,8 @@ class PreferenceActivity : AppCompatActivity(),
     override fun onBackStackChanged() {
         if (supportFragmentManager.backStackEntryCount == 0) {
             setTitle(R.string.title_activity_settings)
+            if (::headerTitle.isInitialized)
+                headerTitle.text = getString(R.string.title_activity_settings)
         }
     }
 
@@ -114,6 +149,7 @@ class PreferenceActivity : AppCompatActivity(),
             .commit()
 
         title = pref.title
+        headerTitle.text = pref.title
         window.decorView.postDelayed({
             (fragment as? PreferenceFragmentCompat)?.let { stylePreferenceList(it) }
         }, 350)
@@ -186,7 +222,10 @@ class PreferenceActivity : AppCompatActivity(),
 private fun stylePreferenceList(fragment: PreferenceFragmentCompat) {
     val recycler = fragment.listView ?: return
     recycler.setBackgroundColor(android.graphics.Color.parseColor("#050507"))
-    val pad = (14 * fragment.resources.displayMetrics.density).toInt()
-    recycler.setPadding(pad, pad, pad, pad)
+    val padV = (8 * fragment.resources.displayMetrics.density).toInt()
+    recycler.setPadding(0, padV, 0, padV)
+    recycler.layoutParams = recycler.layoutParams.apply {
+        width = android.view.ViewGroup.LayoutParams.MATCH_PARENT
+    }
     recycler.clipToPadding = false
 }

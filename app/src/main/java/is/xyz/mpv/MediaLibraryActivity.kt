@@ -94,7 +94,6 @@ class MediaLibraryActivity : AppCompatActivity() {
     private var sort: Sort = Sort.RECENT
     private var selectedFolder: FolderItem? = null
     private var speedDialOpen = false
-    private var permissionRequested = false
 
     private val thumbExecutor = Executors.newFixedThreadPool(3)
     private val thumbCache = object : LruCache<String, Bitmap>(24 * 1024) {
@@ -222,7 +221,6 @@ class MediaLibraryActivity : AppCompatActivity() {
         PremiumNav.attach(findViewById<FrameLayout>(R.id.bottomNavContainer), this, 1)
 
         loadLibrary()
-        requestMissingPermissions()
         if (intent.getBooleanExtra("focus_search", false)) toggleSearch(true)
     }
 
@@ -399,16 +397,6 @@ class MediaLibraryActivity : AppCompatActivity() {
 
     private fun hasPermission(permission: String): Boolean =
         checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
-
-    private fun requestMissingPermissions() {
-        if (permissionRequested) return
-        val missing = listOf(videoPermission()).distinct()
-            .filter { !hasPermission(it) }
-        if (missing.isNotEmpty()) {
-            permissionRequested = true
-            requestPermissions(missing.toTypedArray(), REQ_PERMISSIONS)
-        }
-    }
 
     override fun onRequestPermissionsResult(
         requestCode: Int,
