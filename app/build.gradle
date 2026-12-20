@@ -8,10 +8,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
+        applicationId 'is.xyz.mpv.amoled'
         minSdkVersion 23
         targetSdk 36
 
-        versionCode 48
+        versionCode 49
         versionName "2026-09-17-release"
 
         vectorDrawables.useSupportLibrary = true
@@ -42,7 +43,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            // personal sideload build: not debuggable, less Play Protect friction
+            debuggable false
+        }
         release {
+            debuggable false
+            signingConfig signingConfigs.debug
             minifyEnabled = true
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

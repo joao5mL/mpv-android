@@ -6,6 +6,8 @@ import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.graphics.Color
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -15,6 +17,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceManager
 import com.google.android.material.color.DynamicColors
+import `is`.xyz.mpv.PremiumNav
 import `is`.xyz.mpv.R
 
 class PreferenceActivity : AppCompatActivity(),
@@ -34,13 +37,24 @@ class PreferenceActivity : AppCompatActivity(),
 
         val frameLayout = FrameLayout(this).apply {
             id = R.id.main
-            layoutParams = FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
             )
         }
-        setContentView(frameLayout)
+        val navContainer = FrameLayout(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        }
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.parseColor("#050507"))
+            addView(frameLayout)
+            addView(navContainer)
+        }
+        setContentView(root)
+        PremiumNav.attach(navContainer, this, 3)
         supportActionBar?.elevation = 0F
-        ViewCompat.setOnApplyWindowInsetsListener(frameLayout) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
@@ -100,6 +114,9 @@ class PreferenceActivity : AppCompatActivity(),
             .commit()
 
         title = pref.title
+        window.decorView.postDelayed({
+            (fragment as? PreferenceFragmentCompat)?.let { stylePreferenceList(it) }
+        }, 350)
         return true
     }
 
@@ -110,6 +127,10 @@ class PreferenceActivity : AppCompatActivity(),
     class SettingsFragment : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.preferences_root, rootKey)
+        }
+        override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            stylePreferenceList(this)
         }
     }
 
@@ -159,4 +180,13 @@ class PreferenceActivity : AppCompatActivity(),
             setPreferencesFromResource(R.xml.pref_advanced, rootKey)
         }
     }
+}
+
+
+private fun stylePreferenceList(fragment: PreferenceFragmentCompat) {
+    val recycler = fragment.listView ?: return
+    recycler.setBackgroundColor(android.graphics.Color.parseColor("#050507"))
+    val pad = (14 * fragment.resources.displayMetrics.density).toInt()
+    recycler.setPadding(pad, pad, pad, pad)
+    recycler.clipToPadding = false
 }

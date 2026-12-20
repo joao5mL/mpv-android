@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_audios">Áudios</string>
+    <string name="filter_folders">Pastas</string>
+    <string name="sort_media">Ordenar</string>
+    <string name="sort_recent">Mais recentes</string>
+    <string name="sort_name">Nome</string>
+    <string name="sort_duration">Duração</string>
+    <string name="sort_size">Tamanho</string>
+    <string name="refresh_library">Atualizar biblioteca</string>
+    <string name="library_updated">Biblioteca atualizada</string>
+    <string name="close_search">Fechar pesquisa</string>
+    <string name="back">Voltar</string>
+    <string name="media_options">Opções da mídia</string>
+    <string name="play_media">Reproduzir</string>
+    <string name="add_to_playlist">Adicionar à playlist</string>
+    <string name="media_details">Detalhes</string>
+    <string name="detail_type">Tipo</string>
+    <string name="detail_duration">Duração</string>
+    <string name="detail_resolution">Resolução</string>
+    <string name="detail_size">Tamanho</string>
+    <string name="detail_folder">Pasta</string>
+    <string name="detail_added">Adicionado em</string>
+    <string name="type_video">Vídeo</string>
+    <string name="type_audio">Áudio</string>
+    <string name="unknown_value">Desconhecido</string>
+    <string name="items_count">%1$d itens</string>
+    <string name="folders_count">%1$d pastas</string>
+    <string name="folder_selected">Mídias selecionadas</string>
+    <string name="folder_root">Armazenamento do aparelho</string>
+    <string name="media_added_count">%1$d mídias adicionadas</string>
+    <string name="permission_denied_media">Sem permissão, só as mídias selecionadas aparecem</string>
+    <string name="play_failed">Não foi possível reproduzir esta mídia</string>
+    <string name="no_results_found">Nenhum resultado encontrado</string>
+</resources>

@@ -11,6 +11,9 @@
     <uses-feature android:glEsVersion="0x00020000" />
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
@@ -220,6 +223,16 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".MediaLibraryActivity"
+            android:configChanges="orientation|screenSize"
+            android:theme="@style/FilePickerTheme"
+            android:exported="false" />
+
+        <activity
+            android:name=".PlaylistsActivity"
+            android:theme="@style/FilePickerTheme"
+            android:exported="false" />
         <activity
             android:name=".FilePickerActivity"
             android:configChanges="orientation|screenSize"

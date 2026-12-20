@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_playlists">Playlists</string>
+
+    <string name="playlists_title">Playlists</string>
+    <string name="playlists_create">+ Nova playlist</string>
+    <string name="playlists_create_title">Nova playlist</string>
+    <string name="playlists_name_hint">Nome da playlist</string>
+    <string name="playlists_empty">Nenhuma playlist ainda.\nToque em “+ Nova playlist” para criar a primeira.</string>
+    <string name="playlists_detail_empty">Esta playlist está vazia.\nToque em “Adicionar arquivos” para colocar vídeos ou músicas.</string>
+    <string name="playlists_back">‹ Voltar</string>
+    <string name="playlists_play_all">▶ Reproduzir tudo</string>
+    <string name="playlists_add_files">+ Adicionar arquivos</string>
+    <string name="playlists_menu">⋮</string>
+    <string name="playlists_item_count">%1$d itens</string>
+    <string name="playlists_item_count_one">1 item</string>
+
+    <string name="playlist_open">Abrir</string>
+    <string name="playlist_play">Reproduzir</string>
+    <string name="playlist_rename">Renomear</string>
+    <string name="playlist_delete">Excluir playlist</string>
+    <string name="playlist_delete_confirm">Excluir “%1$s” e todos os itens dela?</string>
+    <string name="playlist_renamed">Playlist renomeada</string>
+    <string name="playlist_deleted">Playlist excluída</string>
+    <string name="playlist_created">Playlist “%1$s” criada</string>
+    <string name="playlist_name_empty">Digite um nome para a playlist</string>
+
+    <string name="playlist_item_remove">Remover da playlist</string>
+    <string name="playlist_item_move_up">Mover para cima</string>
+    <string name="playlist_item_move_down">Mover para baixo</string>
+    <string name="playlist_item_removed">Item removido</string>
+    <string name="playlist_items_added">%1$d arquivo(s) adicionado(s)</string>
+    <string name="playlist_no_items_to_play">Esta playlist está vazia</string>
+
+    <string name="playlist_add_to_title">Adicionar à playlist</string>
+    <string name="playlist_add_to_new">+ Criar nova playlist</string>
+    <string name="playlist_added_to">Adicionado a “%1$s”</string>
+
+    <string name="playlist_cancel">Cancelar</string>
+    <string name="playlist_create_action">Criar</string>
+    <string name="playlist_save_action">Salvar</string>
+    <string name="playlist_delete_action">Excluir</string>
+</resources>

@@ -132,7 +132,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
 
         override fun run() {
-            binding.topControls.animate().alpha(0f).setDuration(CONTROLS_FADE_DURATION)
+            binding.topControls.animate().alpha(0f)
+            binding.centerControls.animate().alpha(0f).setDuration(CONTROLS_FADE_DURATION)
             binding.controls.animate().alpha(0f).setDuration(CONTROLS_FADE_DURATION).setListener(listener)
         }
     }
@@ -198,6 +199,33 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             playBtn.setOnClickListener { player.cyclePause() }
             cycleDecoderBtn.setOnClickListener { player.cycleHwdec() }
             cycleSpeedBtn.setOnClickListener { cycleSpeed() }
+            seekBackBtn.setOnClickListener {
+                MPVLib.command(arrayOf("seek", "-10", "relative"))
+            }
+            seekForwardBtn.setOnClickListener {
+                MPVLib.command(arrayOf("seek", "10", "relative"))
+            }
+            playerAspectBtn.setOnClickListener {
+                val ratios = resources.getStringArray(R.array.aspect_ratios)
+                AlertDialog.Builder(this@MPVActivity)
+                    .setTitle(R.string.aspect_ratio)
+                    .setItems(R.array.aspect_ratio_names) { dialog, item ->
+                        if (ratios[item] == "panscan") {
+                            MPVLib.setPropertyString("video-aspect-override", "-1")
+                            MPVLib.setPropertyDouble("panscan", 1.0)
+                        } else {
+                            MPVLib.setPropertyString("video-aspect-override", ratios[item])
+                            MPVLib.setPropertyDouble("panscan", 0.0)
+                        }
+                        dialog.dismiss()
+                    }.show()
+            }
+            fullscreenBtn.setOnClickListener {
+                requestedOrientation = if (resources.configuration.orientation ==
+                        android.content.res.Configuration.ORIENTATION_LANDSCAPE)
+                    android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+            }
             topLockBtn.setOnClickListener { lockUI() }
             topPiPBtn.setOnClickListener { goIntoPiP() }
             topMenuBtn.setOnClickListener { openTopMenu() }
@@ -722,14 +750,17 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         fadeHandler.removeCallbacks(fadeRunnable)
         binding.controls.animate().cancel()
         binding.topControls.animate().cancel()
+        binding.centerControls.animate().cancel()
 
         // reset controls alpha to be visible
         binding.controls.alpha = 1f
         binding.topControls.alpha = 1f
+        binding.centerControls.alpha = 1f
 
         if (binding.controls.visibility != View.VISIBLE) {
             binding.controls.visibility = View.VISIBLE
             binding.topControls.visibility = View.VISIBLE
+            binding.centerControls.visibility = View.VISIBLE
 
             if (this.statsFPS) {
                 updateStats()
@@ -737,7 +768,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             }
 
             val insetsController = WindowCompat.getInsetsController(window, window.decorView)
-            insetsController.show(WindowInsetsCompat.Type.navigationBars())
+            insetsController.show(WindowInsetsCompat.Type.systemBars())
         }
 
         // add a new callback to hide the controls once again
@@ -753,6 +784,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         // see http://stackoverflow.com/a/12655713/2606891
         binding.controls.visibility = View.GONE
         binding.topControls.visibility = View.GONE
+        binding.centerControls.visibility = View.GONE
         binding.statsTextView.visibility = View.GONE
 
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)
@@ -1627,10 +1659,11 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private fun updateAudioUI() {
-        val audioButtons = arrayOf(R.id.prevBtn, R.id.cycleAudioBtn, R.id.playBtn,
+        val audioButtons = arrayOf(R.id.prevBtn, R.id.cycleAudioBtn, R.id.controlsSpacer,
                 R.id.cycleSpeedBtn, R.id.nextBtn)
-        val videoButtons = arrayOf(R.id.cycleAudioBtn, R.id.cycleSubsBtn, R.id.playBtn,
-                R.id.cycleDecoderBtn, R.id.cycleSpeedBtn)
+        val videoButtons = arrayOf(R.id.cycleAudioBtn, R.id.cycleSubsBtn,
+                R.id.cycleDecoderBtn, R.id.controlsSpacer, R.id.cycleSpeedBtn,
+                R.id.playerAspectBtn, R.id.fullscreenBtn)
 
         val shouldUseAudioUI = isPlayingAudioOnly()
         if (shouldUseAudioUI == useAudioUI)

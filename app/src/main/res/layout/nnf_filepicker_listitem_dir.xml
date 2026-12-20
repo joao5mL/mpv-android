@@ -11,7 +11,11 @@
     android:id="@+id/nnf_item_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?selectableItemBackground"
+    android:background="@drawable/bg_card"
+    android:layout_marginStart="14dp"
+    android:layout_marginEnd="14dp"
+    android:layout_marginTop="8dp"
+    android:paddingHorizontal="8dp"
     android:focusable="true"
     android:minHeight="?listPreferredItemHeight"
     android:orientation="horizontal">
@@ -24,13 +28,14 @@
         android:adjustViewBounds="true"
         android:scaleType="center"
         app:srcCompat="@drawable/nnf_ic_folder_black_48dp"
-        app:tint="?attr/colorAccent"
+        app:tint="@color/accent"
         android:visibility="visible"
         tools:ignore="ContentDescription" />
 
     <TextView
         android:id="@android:id/text1"
-        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"

@@ -212,4 +212,22 @@
     <!-- File picker -->
     <string name="nnf_name">Name</string>
     <string name="nnf_permission_external_write_denied">Permission to access file system denied</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_media">Media</string>
+    <string name="nav_settings">Settings</string>
+    <string name="media_player">Media Player</string>
+    <string name="open_file_card">Open File</string>
+    <string name="browse_device">Browse the device</string>
+    <string name="stream_link">Stream a link</string>
+    <string name="recents">Recents</string>
+    <string name="see_all">See all</string>
+    <string name="nothing_watched">Nothing watched yet</string>
+    <string name="filter_all">All</string>
+    <string name="filter_downloads">Downloads</string>
+    <string name="filter_videos">Videos</string>
+    <string name="filter_music">Music</string>
+    <string name="no_media_found">No media found on this device</string>
+    <string name="search_media">Search media</string>
+    <string name="add_media">Add media</string>
+    <string name="select_media">Select media</string>
 </resources>
