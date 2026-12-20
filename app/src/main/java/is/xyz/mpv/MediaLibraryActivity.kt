@@ -51,8 +51,8 @@ class MediaLibraryActivity : AppCompatActivity() {
         empty = findViewById(R.id.mediaEmpty)
 
         val chips = findViewById<LinearLayout>(R.id.chips)
-        val labels = listOf(R.string.filter_all, R.string.filter_downloads, R.string.filter_movies,
-            R.string.filter_series, R.string.filter_music)
+        val labels = listOf(R.string.filter_all, R.string.filter_videos,
+            R.string.filter_downloads, R.string.filter_music)
         labels.forEachIndexed { i, res ->
             val b = Button(this).apply {
                 text = getString(res); isAllCaps = false; textSize = 14f
@@ -60,7 +60,7 @@ class MediaLibraryActivity : AppCompatActivity() {
                     LinearLayout.LayoutParams.WRAP_CONTENT, (40 * resources.displayMetrics.density).toInt()
                 ).apply { marginEnd = (10 * resources.displayMetrics.density).toInt() }
                 setPadding(36, 0, 36, 0)
-                setOnClickListener { filter = i; paintChips(chips); if (i == 4 && !hasAudioPermission()) requestAudioPermission() else applyFilter() }
+                setOnClickListener { filter = i; paintChips(chips); if (i == 3 && !hasAudioPermission()) requestAudioPermission() else applyFilter() }
             }
             chips.addView(b)
         }
@@ -164,12 +164,10 @@ class MediaLibraryActivity : AppCompatActivity() {
 
     private fun applyFilter() {
         shown = all.filter { it ->
+            // Todos/Videos/Downloads: videos only, never audio. Music tab: audio only.
             val f = when (filter) {
-                1 -> !it.audio && it.path.contains("download")
-                2 -> !it.audio && (it.path.contains("movie") || it.path.contains("filme") || it.durationMs > 40 * 60_000)
-                3 -> !it.audio && (it.path.contains("series") || it.path.contains("série") || it.path.contains("serie")
-                        || Regex("""s\d{1,2}e\d{1,2}""").containsMatchIn(it.title.lowercase(Locale.ROOT)))
-                4 -> it.audio
+                2 -> !it.audio && it.path.contains("download")
+                3 -> it.audio
                 else -> !it.audio
             }
             f && (query.isEmpty() || it.title.lowercase(Locale.ROOT).contains(query))

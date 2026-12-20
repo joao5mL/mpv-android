@@ -136,8 +136,7 @@
     <string name="nothing_watched">Nada assistido ainda</string>
     <string name="filter_all">Todos</string>
     <string name="filter_downloads">Downloads</string>
-    <string name="filter_movies">Filmes</string>
-    <string name="filter_series">Séries</string>
+    <string name="filter_videos">Vídeos</string>
     <string name="filter_music">Música</string>
     <string name="no_media_found">Nenhuma mídia encontrada neste aparelho</string>
     <string name="search_media">Buscar mídia</string>
