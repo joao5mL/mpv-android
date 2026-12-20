@@ -409,7 +409,7 @@ class PlaylistsActivity : AppCompatActivity() {
                     gravity = Gravity.CENTER_VERTICAL
                     background = roundedBackground("#0D0D12", "#2A153F")
                     setPadding(dp(16), dp(14), dp(16), dp(14))
-                    layoutParams = ListView.LayoutParams(
+                    layoutParams = android.widget.AbsListView.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT
                     )
