@@ -150,9 +150,7 @@ class PreferenceActivity : AppCompatActivity(),
 
         title = pref.title
         headerTitle.text = pref.title
-        window.decorView.postDelayed({
-            (fragment as? PreferenceFragmentCompat)?.let { stylePreferenceList(it) }
-        }, 350)
+        (fragment as? PreferenceFragmentCompat)?.let { stylePreferenceList(it) }
         return true
     }
 
@@ -171,6 +169,10 @@ class PreferenceActivity : AppCompatActivity(),
     }
 
     class GeneralPreference : PreferenceFragmentCompat() {
+        override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            stylePreferenceList(this)
+        }
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.pref_general, rootKey)
             // hide Material You on Android 11 or lower
@@ -180,12 +182,20 @@ class PreferenceActivity : AppCompatActivity(),
     }
 
     class VideoPreference : PreferenceFragmentCompat() {
+        override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            stylePreferenceList(this)
+        }
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.pref_video, rootKey)
         }
     }
 
     class UIPreference : PreferenceFragmentCompat() {
+        override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            stylePreferenceList(this)
+        }
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.pref_ui, rootKey)
             val packageManager = requireContext().packageManager
@@ -195,6 +205,10 @@ class PreferenceActivity : AppCompatActivity(),
     }
 
     class GesturePreference : PreferenceFragmentCompat() {
+        override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            stylePreferenceList(this)
+        }
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.pref_gestures, rootKey)
             val packageManager = requireContext().packageManager
@@ -206,12 +220,20 @@ class PreferenceActivity : AppCompatActivity(),
     }
 
     class DeveloperPreference : PreferenceFragmentCompat() {
+        override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            stylePreferenceList(this)
+        }
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.pref_developer, rootKey)
         }
     }
 
     class AdvancePreference : PreferenceFragmentCompat() {
+        override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            stylePreferenceList(this)
+        }
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.pref_advanced, rootKey)
         }
