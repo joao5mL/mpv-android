@@ -25,7 +25,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import android.preference.PreferenceManager
 import android.provider.OpenableColumns
-import android.widget.PopupMenu
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import `is`.xyz.mpv.preferences.PreferenceActivity
@@ -106,13 +105,13 @@ class MediaLibraryActivity : AppCompatActivity() {
             startActivity(Intent(this, PreferenceActivity::class.java))
         }
         grid.setOnItemClickListener { _, _, pos, _ -> play(shown[pos]) }
-        findViewById<View>(R.id.addMediaBtn).setOnClickListener { v ->
-            val menu = PopupMenu(this, v)
-            menu.menu.add(0, 1, 0, R.string.select_media)
-            menu.setOnMenuItemClickListener {
-                picker.launch(arrayOf("video/*", "audio/*")); true
-            }
-            menu.show()
+        val selectRow = findViewById<View>(R.id.selectMediaRow)
+        findViewById<View>(R.id.addMediaBtn).setOnClickListener {
+            selectRow.visibility = if (selectRow.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        }
+        selectRow.setOnClickListener {
+            selectRow.visibility = View.GONE
+            picker.launch(arrayOf("video/*", "audio/*"))
         }
 
         if (hasPermission()) load() else requestPermission()
