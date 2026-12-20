@@ -213,4 +213,6 @@
     <string name="ui_track_title_lang">#%1$d: %2$s (%3$s)</string>
     <string name="unsaved_changes">Alterações não salvas</string>
     <string name="uri_invalid_protocol">Protocolo inválido</string>
+    <string name="add_media">Adicionar mídia</string>
+    <string name="select_media">Selecionar mídias</string>
 </resources>

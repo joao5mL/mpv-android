@@ -13,6 +13,11 @@
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <GridView android:id="@+id/mediaGrid" android:layout_width="match_parent" android:layout_height="match_parent" android:horizontalSpacing="12dp" android:numColumns="2" android:padding="16dp" android:verticalSpacing="16dp" />
         <TextView android:id="@+id/mediaEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="24dp" android:text="@string/no_media_found" android:textColor="@color/text_muted" android:textSize="16sp" android:visibility="gone" />
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/addMediaBtn" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end" android:layout_margin="16dp"
+            android:contentDescription="@string/add_media" app:backgroundTint="@color/primary"
+            app:srcCompat="@drawable/ic_add_24dp" app:tint="@android:color/white" />
     </FrameLayout>
     <include android:id="@+id/bottomNav" layout="@layout/bottom_nav_media" />
 </LinearLayout>

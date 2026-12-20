@@ -228,4 +228,6 @@
     <string name="filter_music">Music</string>
     <string name="no_media_found">No media found on this device</string>
     <string name="search_media">Search media</string>
+    <string name="add_media">Add media</string>
+    <string name="select_media">Select media</string>
 </resources>

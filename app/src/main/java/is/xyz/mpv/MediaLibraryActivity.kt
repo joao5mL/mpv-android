@@ -22,6 +22,10 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.result.contract.ActivityResultContracts
+import android.preference.PreferenceManager
+import android.provider.OpenableColumns
+import android.widget.PopupMenu
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import `is`.xyz.mpv.preferences.PreferenceActivity
@@ -41,6 +45,20 @@ class MediaLibraryActivity : AppCompatActivity() {
     private lateinit var empty: TextView
     private val thumbs = mutableMapOf<Uri, Bitmap?>()
     private val pool = Executors.newFixedThreadPool(3)
+    private val picker = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isEmpty()) return@registerForActivityResult
+        // Fast import: only persist permission for the chosen files, no copying.
+        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        val saved = (prefs.getStringSet("added_media", emptySet()) ?: emptySet()).toMutableSet()
+        for (uri in uris) {
+            try {
+                contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            } catch (_: Exception) { }
+            saved += uri.toString()
+        }
+        prefs.edit().putStringSet("added_media", saved).apply()
+        load()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,6 +106,14 @@ class MediaLibraryActivity : AppCompatActivity() {
             startActivity(Intent(this, PreferenceActivity::class.java))
         }
         grid.setOnItemClickListener { _, _, pos, _ -> play(shown[pos]) }
+        findViewById<View>(R.id.addMediaBtn).setOnClickListener { v ->
+            val menu = PopupMenu(this, v)
+            menu.menu.add(0, 1, 0, R.string.select_media)
+            menu.setOnMenuItemClickListener {
+                picker.launch(arrayOf("video/*", "audio/*")); true
+            }
+            menu.show()
+        }
 
         if (hasPermission()) load() else requestPermission()
     }
@@ -127,6 +153,9 @@ class MediaLibraryActivity : AppCompatActivity() {
             val items = mutableListOf<Item>()
             queryCollection(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, false, items)
             queryCollection(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, true, items)
+            items += addedItems()
+            val seen = mutableSetOf<String>()
+            items.retainAll { seen.add(it.uri.toString()) }
             items.sortByDescending { it.modified }
             runOnUiThread { all = items; applyFilter() }
         }
@@ -160,6 +189,22 @@ class MediaLibraryActivity : AppCompatActivity() {
                 }
             }
         } catch (_: Exception) { }
+    }
+
+    private fun addedItems(): List<Item> {
+        val saved = PreferenceManager.getDefaultSharedPreferences(this)
+            .getStringSet("added_media", emptySet()) ?: emptySet()
+        return saved.mapNotNull { s ->
+            val uri = Uri.parse(s)
+            val mime = try { contentResolver.getType(uri) ?: "" } catch (_: Exception) { "" }
+            var title = uri.lastPathSegment ?: return@mapNotNull null
+            try {
+                contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                    if (c.moveToFirst()) title = c.getString(0) ?: title
+                }
+            } catch (_: Exception) { }
+            Item(uri, title, 0, 0, 0, mime, "", mime.startsWith("audio/"), Long.MAX_VALUE / 2)
+        }
     }
 
     private fun applyFilter() {
