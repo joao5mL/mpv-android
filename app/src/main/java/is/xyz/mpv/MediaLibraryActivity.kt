@@ -45,6 +45,7 @@ class MediaLibraryActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_media_library)
+        Utils.handleInsetsAsPadding(findViewById(R.id.mediaRoot))
         supportActionBar?.hide()
         grid = findViewById(R.id.mediaGrid)
         empty = findViewById(R.id.mediaEmpty)
@@ -54,12 +55,12 @@ class MediaLibraryActivity : AppCompatActivity() {
             R.string.filter_series, R.string.filter_music)
         labels.forEachIndexed { i, res ->
             val b = Button(this).apply {
-                text = getString(res); isAllCaps = false; textSize = 15f
+                text = getString(res); isAllCaps = false; textSize = 14f
                 layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT, (48 * resources.displayMetrics.density).toInt()
+                    LinearLayout.LayoutParams.WRAP_CONTENT, (40 * resources.displayMetrics.density).toInt()
                 ).apply { marginEnd = (10 * resources.displayMetrics.density).toInt() }
                 setPadding(36, 0, 36, 0)
-                setOnClickListener { filter = i; paintChips(chips); applyFilter() }
+                setOnClickListener { filter = i; paintChips(chips); if (i == 4 && !hasAudioPermission()) requestAudioPermission() else applyFilter() }
             }
             chips.addView(b)
         }
@@ -102,8 +103,14 @@ class MediaLibraryActivity : AppCompatActivity() {
 
     private fun permissions(): Array<String> =
         if (Build.VERSION.SDK_INT >= 33)
-            arrayOf(Manifest.permission.READ_MEDIA_VIDEO, Manifest.permission.READ_MEDIA_AUDIO)
+            arrayOf(Manifest.permission.READ_MEDIA_VIDEO)
         else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+
+    private fun hasAudioPermission() = Build.VERSION.SDK_INT < 33 ||
+        ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_AUDIO) ==
+            PackageManager.PERMISSION_GRANTED
+    private fun requestAudioPermission() =
+        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.READ_MEDIA_AUDIO), 8)
 
     private fun hasPermission() = permissions().any {
         ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED
@@ -158,12 +165,12 @@ class MediaLibraryActivity : AppCompatActivity() {
     private fun applyFilter() {
         shown = all.filter { it ->
             val f = when (filter) {
-                1 -> it.path.contains("download")
+                1 -> !it.audio && it.path.contains("download")
                 2 -> !it.audio && (it.path.contains("movie") || it.path.contains("filme") || it.durationMs > 40 * 60_000)
                 3 -> !it.audio && (it.path.contains("series") || it.path.contains("série") || it.path.contains("serie")
                         || Regex("""s\d{1,2}e\d{1,2}""").containsMatchIn(it.title.lowercase(Locale.ROOT)))
                 4 -> it.audio
-                else -> true
+                else -> !it.audio
             }
             f && (query.isEmpty() || it.title.lowercase(Locale.ROOT).contains(query))
         }

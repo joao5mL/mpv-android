@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:orientation="vertical" android:paddingBottom="12dp">
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:clipToOutline="true" android:orientation="vertical" android:paddingBottom="12dp">
     <FrameLayout android:layout_width="match_parent" android:layout_height="104dp">
         <ImageView android:id="@+id/thumb" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/amoled_card2" android:scaleType="centerCrop" />
         <ImageView android:layout_width="44dp" android:layout_height="44dp" android:layout_gravity="center" app:srcCompat="@drawable/ic_play_arrow_black_24dp" app:tint="@color/text_primary" />
         <TextView android:id="@+id/quality" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|end" android:layout_margin="8dp" android:background="@drawable/bg_badge" android:paddingHorizontal="7dp" android:paddingVertical="3dp" android:textColor="@color/text_primary" android:textSize="12sp" />
         <TextView android:id="@+id/duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="8dp" android:background="@drawable/bg_badge" android:paddingHorizontal="7dp" android:paddingVertical="3dp" android:textColor="@color/text_primary" android:textSize="12sp" />
     </FrameLayout>
-    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:layout_marginTop="10dp" android:ellipsize="end" android:maxLines="2" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:layout_marginTop="10dp" android:ellipsize="end" android:maxLines="2" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
     <TextView android:id="@+id/subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:layout_marginTop="4dp" android:textColor="@color/text_muted" android:textSize="13sp" />
 </LinearLayout>
