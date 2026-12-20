@@ -69,7 +69,7 @@
                     android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
                 <TextView android:id="@+id/quickSeeAllBtn" android:layout_width="wrap_content"
                     android:layout_height="wrap_content" android:padding="6dp" android:text="@string/see_all_arrow"
-                    android:textColor="@color/accent" android:textSize="13sp" />
+                    android:textColor="@color/text_primary" android:textSize="13sp" />
             </LinearLayout>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="104dp"
@@ -104,7 +104,7 @@
                     android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
                 <TextView android:id="@+id/seeAllBtn" android:layout_width="wrap_content"
                     android:layout_height="wrap_content" android:padding="6dp" android:text="@string/see_all_arrow"
-                    android:textColor="@color/accent" android:textSize="13sp" />
+                    android:textColor="@color/text_primary" android:textSize="13sp" />
             </LinearLayout>
             <TextView android:id="@+id/recentsEmpty" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="14dp"
@@ -127,7 +127,7 @@
                         android:layout_marginStart="10dp" android:layout_weight="1" android:text="@string/storage"
                         android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
                     <TextView android:id="@+id/storageFree" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:textColor="@color/accent" android:textSize="13sp" />
+                        android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textSize="13sp" />
                 </LinearLayout>
                 <ProgressBar android:id="@+id/storageProgress" style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="14dp"

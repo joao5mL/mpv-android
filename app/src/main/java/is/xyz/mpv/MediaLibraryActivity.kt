@@ -42,14 +42,14 @@ import java.util.concurrent.Executors
 /**
  * Premium media library (purple OLED).
  *
- * Real library only: MediaStore video + audio, plus the URIs the user picked
+ * Real library only: MediaStore video only, plus the URIs the user picked
  * through the document picker (persisted in the "added_media" preferences).
- * Filters: All / Videos / Audios / Folders. Folders group by RELATIVE_PATH
+ * Filters: All / Videos / Folders. Folders group by RELATIVE_PATH
  * (API 29+) or by the parent directory of DATA on older versions.
  */
 class MediaLibraryActivity : AppCompatActivity() {
 
-    private enum class Filter { ALL, VIDEOS, AUDIOS, FOLDERS }
+    private enum class Filter { ALL, VIDEOS, FOLDERS }
     private enum class Sort { RECENT, NAME, DURATION, SIZE }
 
     private data class MediaItem(
@@ -169,7 +169,6 @@ class MediaLibraryActivity : AppCompatActivity() {
         filterButtons = mapOf(
             Filter.ALL to findViewById(R.id.filterAll),
             Filter.VIDEOS to findViewById(R.id.filterVideos),
-            Filter.AUDIOS to findViewById(R.id.filterAudios),
             Filter.FOLDERS to findViewById(R.id.filterFolders),
         )
         for ((f, button) in filterButtons) {
@@ -250,10 +249,9 @@ class MediaLibraryActivity : AppCompatActivity() {
     private fun loadLibrary() {
         val items = mutableListOf<MediaItem>()
         if (hasPermission(videoPermission())) items += queryMediaStore(video = true)
-        if (hasPermission(audioPermission())) items += queryMediaStore(video = false)
         val known = items.mapTo(HashSet()) { it.uri.toString() }
         for (item in loadAddedMedia()) {
-            if (known.add(item.uri.toString())) items += item
+            if (item.isVideo && known.add(item.uri.toString())) items += item
         }
         allMedia = items
         // Keep an open folder in sync (or close it if it vanished).
@@ -398,19 +396,13 @@ class MediaLibraryActivity : AppCompatActivity() {
             Manifest.permission.READ_EXTERNAL_STORAGE
         }
 
-    private fun audioPermission(): String =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            "android.permission.READ_MEDIA_AUDIO"
-        } else {
-            Manifest.permission.READ_EXTERNAL_STORAGE
-        }
 
     private fun hasPermission(permission: String): Boolean =
         checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
     private fun requestMissingPermissions() {
         if (permissionRequested) return
-        val missing = listOf(videoPermission(), audioPermission()).distinct()
+        val missing = listOf(videoPermission()).distinct()
             .filter { !hasPermission(it) }
         if (missing.isNotEmpty()) {
             permissionRequested = true
@@ -437,7 +429,7 @@ class MediaLibraryActivity : AppCompatActivity() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "*/*"
-            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("video/*", "audio/*"))
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("video/*"))
             putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
         }
@@ -500,7 +492,6 @@ class MediaLibraryActivity : AppCompatActivity() {
             }
             open != null -> sortMedia(searched.filter { it.folderKey == open.key })
             filter == Filter.VIDEOS -> sortMedia(searched.filter { it.isVideo })
-            filter == Filter.AUDIOS -> sortMedia(searched.filter { !it.isVideo })
             else -> sortMedia(searched)
         }
 
@@ -511,7 +502,7 @@ class MediaLibraryActivity : AppCompatActivity() {
             } else {
                 rounded(CARD_BG, CARD_BORDER, 19)
             }
-            button.setTextColor(if (selected) Color.WHITE else 0xFFCFC7DE.toInt())
+            button.setTextColor(if (selected) Color.WHITE else Color.WHITE)
         }
 
         folderBar.visibility = if (open != null) View.VISIBLE else View.GONE

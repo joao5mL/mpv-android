@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical" android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent" android:background="@color/amoled_card">
 
     <!-- Since this dialog does not scroll, don't add too many buttons here! -->
 
@@ -16,7 +16,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/open_external_audio"
-            android:textAllCaps="false" />
+            android:textAllCaps="false" android:textColor="@color/text_primary" />
 
         <Button
             android:id="@+id/subBtn"
@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/open_external_sub"
-            android:textAllCaps="false" />
+            android:textAllCaps="false" android:textColor="@color/text_primary" />
     </TableRow>
 
     <Button
@@ -34,7 +34,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/action_playlist"
-        android:textAllCaps="false" />
+        android:textAllCaps="false" android:textColor="@color/text_primary" />
 
     <Button
         android:id="@+id/backgroundBtn"
@@ -42,7 +42,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/resume_bg_playback"
-        android:textAllCaps="false" />
+        android:textAllCaps="false" android:textColor="@color/text_primary" />
 
     <TableRow
         android:id="@+id/rowChapter"
@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="4"
             android:text="@string/chapter_button"
-            android:textAllCaps="false" />
+            android:textAllCaps="false" android:textColor="@color/text_primary" />
 
         <Button
             android:id="@+id/chapterPrev"
@@ -66,7 +66,7 @@
             android:layout_weight="1"
             android:background="@drawable/alpha_darken"
             android:text="@string/dialog_prev"
-            android:textAllCaps="false" />
+            android:textAllCaps="false" android:textColor="@color/text_primary" />
 
         <Button
             android:id="@+id/chapterNext"
@@ -76,7 +76,7 @@
             android:layout_weight="1"
             android:background="@drawable/alpha_darken"
             android:text="@string/dialog_next"
-            android:textAllCaps="false" />
+            android:textAllCaps="false" android:textColor="@color/text_primary" />
 
     </TableRow>
 
@@ -86,7 +86,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/advanced_menu"
-        android:textAllCaps="false" />
+        android:textAllCaps="false" android:textColor="@color/text_primary" />
 
     <Button
         android:id="@+id/orientationBtn"
@@ -94,6 +94,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/switch_orientation"
-        android:textAllCaps="false" />
+        android:textAllCaps="false" android:textColor="@color/text_primary" />
 
 </LinearLayout>

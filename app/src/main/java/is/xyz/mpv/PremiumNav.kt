@@ -128,7 +128,7 @@ object PremiumNav {
 
             cell.addView(TextView(activity).apply {
                 setText(tab.labelRes)
-                setTextColor(tint)
+                setTextColor(if (isActive) Color.WHITE else COLOR_INACTIVE)
                 textSize = 11f
                 maxLines = 1
                 if (isActive) setTypeface(typeface, Typeface.BOLD)
