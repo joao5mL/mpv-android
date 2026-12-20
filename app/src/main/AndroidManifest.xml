@@ -230,6 +230,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".PlaylistsActivity"
+            android:theme="@style/FilePickerTheme"
+            android:exported="false" />
+        <activity
             android:name=".FilePickerActivity"
             android:configChanges="orientation|screenSize"
             android:screenOrientation="behind"

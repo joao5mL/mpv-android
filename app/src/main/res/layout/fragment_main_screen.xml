@@ -1,36 +1,139 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/homeRoot"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@color/amoled_bg" android:orientation="vertical">
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                <ImageView android:layout_width="36dp" android:layout_height="36dp" android:contentDescription="@string/mpv_activity" app:srcCompat="@drawable/mpv_logo" />
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:text="@string/mpv_activity" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" />
-                <ImageView android:layout_width="28dp" android:layout_height="28dp" android:contentDescription="@string/search_media" app:srcCompat="@drawable/ic_search_24dp" app:tint="@color/text_primary" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="12dp" android:paddingBottom="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="38dp" android:layout_height="38dp"
+                    android:contentDescription="@string/mpv_activity" app:srcCompat="@drawable/mpv_logo" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp" android:layout_weight="1"
+                    android:text="@string/mpv_activity" android:textColor="@color/text_primary"
+                    android:textSize="25sp" android:textStyle="bold" />
+                <ImageButton android:id="@+id/searchBtn" android:layout_width="44dp" android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/search_media" app:srcCompat="@drawable/ic_search_24dp"
+                    app:tint="@color/text_primary" />
+                <ImageButton android:id="@+id/folderBtn" android:layout_width="44dp" android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/open_folder" app:srcCompat="@drawable/ic_folder_white_48dp"
+                    app:tint="@color/text_primary" />
+                <ImageButton android:id="@+id/menuBtn" android:layout_width="44dp" android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/more_options" app:srcCompat="@drawable/ic_more_vert_24dp"
+                    app:tint="@color/text_primary" />
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:background="@drawable/bg_card_hero" android:gravity="center_horizontal" android:orientation="vertical" android:padding="28dp">
-                <ImageView android:id="@+id/logo" android:layout_width="150dp" android:layout_height="150dp" android:contentDescription="@string/mpv_activity" app:srcCompat="@drawable/mpv_logo" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/media_player" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="178dp"
+                android:layout_marginTop="10dp" android:background="@drawable/bg_card_hero"
+                android:gravity="center_vertical" android:orientation="horizontal" android:padding="20dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:lineSpacingMultiplier="1.05" android:text="@string/hero_title"
+                        android:textColor="@color/text_primary" android:textSize="23sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp" android:text="@string/hero_subtitle"
+                        android:textColor="#D8D2E6" android:textSize="13sp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/heroOpenBtn" android:layout_width="wrap_content"
+                        android:layout_height="44dp" android:layout_marginTop="16dp"
+                        android:text="@string/open_file_card" android:textAllCaps="false"
+                        app:backgroundTint="@color/primary" app:cornerRadius="22dp"
+                        app:icon="@drawable/ic_folder_white_48dp" app:iconSize="20dp" app:iconTint="#FFFFFF" />
+                </LinearLayout>
+                <FrameLayout android:layout_width="118dp" android:layout_height="118dp"
+                    android:layout_marginStart="8dp" android:background="@drawable/bg_circle_purple">
+                    <ImageView android:id="@+id/logo" android:layout_width="62dp" android:layout_height="62dp"
+                        android:layout_gravity="center" android:contentDescription="@string/mpv_activity"
+                        app:srcCompat="@drawable/ic_play_arrow_black_24dp" app:tint="#FFFFFF" />
+                </FrameLayout>
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
-                <Button android:id="@+id/docBtn" android:layout_width="0dp" android:layout_height="118dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:background="@drawable/bg_card" android:drawableTop="@drawable/ic_file_open_48dp" android:drawableTint="@color/accent" android:gravity="start|center_vertical" android:padding="18dp" android:text="@string/open_file_card" android:textAlignment="viewStart" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="17sp" />
-                <Button android:id="@+id/urlBtn" android:layout_width="0dp" android:layout_height="118dp" android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/bg_card" android:drawableTop="@drawable/ic_link_48dp" android:drawableTint="@color/accent" android:gravity="start|center_vertical" android:padding="18dp" android:text="@string/action_open_url" android:textAlignment="viewStart" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="17sp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="22dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <View android:layout_width="3dp" android:layout_height="20dp" android:background="@color/primary" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:layout_weight="1" android:text="@string/quick_access"
+                    android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/quickSeeAllBtn" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:padding="6dp" android:text="@string/see_all_arrow"
+                    android:textColor="@color/accent" android:textSize="13sp" />
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_card" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="18dp">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/option_remember_choice" android:textColor="@color/text_primary" android:textSize="16sp" />
-                <androidx.appcompat.widget.SwitchCompat android:id="@+id/switch1" android:layout_width="wrap_content" android:layout_height="64dp" app:showText="false" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="92dp"
+                android:layout_marginTop="12dp" android:orientation="horizontal">
+                <Button android:id="@+id/quickFilesBtn" style="@style/QuickCard"
+                    android:drawableTop="@drawable/ic_folder_white_48dp" android:text="@string/local_files" />
+                <Button android:id="@+id/urlBtn" style="@style/QuickCard"
+                    android:layout_marginStart="10dp" android:drawableTop="@drawable/ic_link_48dp"
+                    android:text="@string/action_open_url" />
+                <Button android:id="@+id/recentsQuickBtn" style="@style/QuickCard"
+                    android:layout_marginStart="10dp" android:drawableTop="@drawable/ic_history_24dp"
+                    android:text="@string/recents" />
+                <Button android:id="@+id/configBtn" style="@style/QuickCard"
+                    android:layout_marginStart="10dp" android:drawableTop="@drawable/ic_settings_black_24dp"
+                    android:text="@string/action_settings" />
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center_vertical" android:orientation="horizontal">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/recents" android:textColor="@color/text_primary" android:textSize="22sp" android:textStyle="bold" />
-                <Button android:id="@+id/seeAllBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@android:color/transparent" android:text="@string/see_all" android:textAllCaps="false" android:textColor="@color/accent" android:textSize="15sp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="14dp" android:background="@drawable/bg_card"
+                android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="@string/option_remember_choice" android:textColor="@color/text_primary" android:textSize="14sp" />
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/switch1"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" app:showText="false" />
             </LinearLayout>
-            <TextView android:id="@+id/recentsEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/nothing_watched" android:textColor="@color/text_muted" android:textSize="15sp" />
-            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:scrollbars="none">
-                <LinearLayout android:id="@+id/recentsContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="22dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <View android:layout_width="3dp" android:layout_height="20dp" android:background="@color/primary" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:layout_weight="1" android:text="@string/recent_media"
+                    android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/seeAllBtn" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:padding="6dp" android:text="@string/see_all_arrow"
+                    android:textColor="@color/accent" android:textSize="13sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/recentsEmpty" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                android:text="@string/nothing_watched" android:textColor="@color/text_muted" android:textSize="14sp" />
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:scrollbars="none">
+                <LinearLayout android:id="@+id/recentsContainer" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:orientation="horizontal" />
             </HorizontalScrollView>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="22dp" android:background="@drawable/bg_card"
+                android:orientation="vertical" android:padding="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                        android:contentDescription="@string/storage" app:srcCompat="@drawable/ic_storage_24dp"
+                        app:tint="@color/accent" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp" android:layout_weight="1" android:text="@string/storage"
+                        android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/storageFree" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:textColor="@color/accent" android:textSize="13sp" />
+                </LinearLayout>
+                <ProgressBar android:id="@+id/storageProgress" style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="14dp"
+                    android:max="100" android:progressDrawable="@drawable/bg_storage_progress" />
+                <TextView android:id="@+id/storageUsed" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="9dp"
+                    android:textColor="@color/text_muted" android:textSize="13sp" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
-    <include android:id="@+id/bottomNav" layout="@layout/bottom_nav_home" />
+    <FrameLayout android:id="@+id/bottomNavContainer" android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 </LinearLayout>

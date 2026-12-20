@@ -1,39 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/amoled_bg" android:fillViewport="true"
     tools:context=".preferences.AboutActivity">
-
-    <ImageView
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_marginVertical="16dp"
-        android:contentDescription="@string/mpv_activity"
-        app:srcCompat="@drawable/mpv_logo" />
-
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_margin="16dp">
-
-        <HorizontalScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <TextView
-                android:id="@+id/logs"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:padding="12dp"
-                android:textIsSelectable="true"
-                tools:text="Never gonna give mpv up" />
-
-        </HorizontalScrollView>
-    </androidx.core.widget.NestedScrollView>
-</LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_horizontal" android:orientation="vertical"
+        android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="36dp" android:paddingBottom="28dp">
+        <FrameLayout android:layout_width="132dp" android:layout_height="132dp"
+            android:background="@drawable/bg_circle_purple">
+            <ImageView android:layout_width="72dp" android:layout_height="72dp" android:layout_gravity="center"
+                android:contentDescription="@string/mpv_activity" app:srcCompat="@drawable/ic_play_arrow_black_24dp"
+                app:tint="#FFFFFF" />
+        </FrameLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="@string/mpv_activity"
+            android:textColor="@color/text_primary" android:textSize="34sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="@string/about_subtitle"
+            android:textColor="@color/text_muted" android:textSize="15sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="28dp" android:background="@drawable/bg_card"
+            android:orientation="vertical" android:padding="18dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/about_version" android:textColor="@color/text_muted" android:textSize="13sp" />
+            <TextView android:id="@+id/versionText" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginVertical="14dp" android:background="@color/amoled_border" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/about_developed" android:textColor="@color/text_muted" android:textSize="13sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="MPV Project"
+                android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginVertical="14dp" android:background="@color/amoled_border" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/about_license" android:textColor="@color/text_muted" android:textSize="13sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="MIT / GPL"
+                android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:text="@string/about_based"
+            android:textColor="@color/text_muted" android:textSize="14sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="@string/about_tagline"
+            android:textColor="@color/accent" android:textSize="15sp" android:textStyle="bold" />
+        <TextView android:id="@+id/logs" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:background="@drawable/bg_card"
+            android:fontFamily="monospace" android:padding="14dp" android:textColor="@color/text_muted"
+            android:textIsSelectable="true" android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>

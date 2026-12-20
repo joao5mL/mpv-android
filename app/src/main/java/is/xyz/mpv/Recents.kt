@@ -18,6 +18,15 @@ object Recents {
         PreferenceManager.getDefaultSharedPreferences(ctx).edit().putString(KEY, raw).apply()
     }
 
+    fun remove(ctx: Context, path: String) {
+        val list = load(ctx).filter { it.path != path }
+        val raw = list.joinToString("\n") {
+            listOf(it.path, it.title.replace("\t", " ").replace("\n", " "), it.time.toString())
+                .joinToString("\t")
+        }
+        PreferenceManager.getDefaultSharedPreferences(ctx).edit().putString(KEY, raw).apply()
+    }
+
     fun load(ctx: Context): List<Entry> {
         val raw = PreferenceManager.getDefaultSharedPreferences(ctx).getString(KEY, "") ?: ""
         if (raw.isEmpty()) return emptyList()

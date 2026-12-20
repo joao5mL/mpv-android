@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hero_title">Reprodutor de Mídia Poderoso</string>
+    <string name="hero_subtitle">Seu player de mídia poderoso e versátil.</string>
+    <string name="quick_access">Acesso Rápido</string>
+    <string name="see_all_arrow">Ver todos ›</string>
+    <string name="local_files">Arquivos Locais</string>
+    <string name="recent_media">Mídias Recentes</string>
+    <string name="storage">Armazenamento</string>
+    <string name="storage_used">%1$s usados de %2$s</string>
+    <string name="storage_free">%s livres</string>
+    <string name="open_folder">Abrir pasta</string>
+    <string name="more_options">Mais opções</string>
+    <string name="about_mpv">Sobre o mpv</string>
+    <string name="remove_recent">Remover dos recentes</string>
+    <string name="play">Reproduzir</string>
+    <string name="details">Detalhes</string>
+    <string name="about_subtitle">Reprodutor de Mídia para Android</string>
+    <string name="about_version">Versão</string>
+    <string name="about_developed">Desenvolvido por</string>
+    <string name="about_license">Licença</string>
+    <string name="about_based">Baseado no mpv player</string>
+    <string name="about_tagline">Reproduza. Explore. Aproveite.</string>
+    <string name="seek_back_10">Voltar 10 segundos</string>
+    <string name="seek_forward_10">Avançar 10 segundos</string>
+    <string name="fullscreen">Tela cheia</string>
+    <string name="lock_screen">Bloquear tela</string>
+    <string name="picture_in_picture">Imagem dentro da imagem</string>
+</resources>

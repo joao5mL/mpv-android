@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_audios">Audios</string>
+    <string name="filter_folders">Folders</string>
+    <string name="sort_media">Sort</string>
+    <string name="sort_recent">Most recent</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_duration">Duration</string>
+    <string name="sort_size">Size</string>
+    <string name="refresh_library">Refresh library</string>
+    <string name="library_updated">Library updated</string>
+    <string name="close_search">Close search</string>
+    <string name="back">Back</string>
+    <string name="media_options">Media options</string>
+    <string name="play_media">Play</string>
+    <string name="add_to_playlist">Add to playlist</string>
+    <string name="media_details">Details</string>
+    <string name="detail_type">Type</string>
+    <string name="detail_duration">Duration</string>
+    <string name="detail_resolution">Resolution</string>
+    <string name="detail_size">Size</string>
+    <string name="detail_folder">Folder</string>
+    <string name="detail_added">Added</string>
+    <string name="type_video">Video</string>
+    <string name="type_audio">Audio</string>
+    <string name="unknown_value">Unknown</string>
+    <string name="items_count">%1$d items</string>
+    <string name="folders_count">%1$d folders</string>
+    <string name="folder_selected">Selected media</string>
+    <string name="folder_root">Device storage</string>
+    <string name="media_added_count">%1$d media added</string>
+    <string name="permission_denied_media">Without permission, only selected media is shown</string>
+    <string name="play_failed">Could not play this media</string>
+    <string name="no_results_found">No results found</string>
+</resources>

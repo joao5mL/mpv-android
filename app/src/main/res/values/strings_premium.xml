@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hero_title">Powerful Media Player</string>
+    <string name="hero_subtitle">Your powerful and versatile media player.</string>
+    <string name="quick_access">Quick Access</string>
+    <string name="see_all_arrow">See all ›</string>
+    <string name="local_files">Local Files</string>
+    <string name="recent_media">Recent Media</string>
+    <string name="storage">Storage</string>
+    <string name="storage_used">%1$s used of %2$s</string>
+    <string name="storage_free">%s free</string>
+    <string name="open_folder">Open folder</string>
+    <string name="more_options">More options</string>
+    <string name="about_mpv">About mpv</string>
+    <string name="remove_recent">Remove from recents</string>
+    <string name="play">Play</string>
+    <string name="details">Details</string>
+    <string name="about_subtitle">Media Player for Android</string>
+    <string name="about_version">Version</string>
+    <string name="about_developed">Developed by</string>
+    <string name="about_license">License</string>
+    <string name="about_based">Based on the mpv player</string>
+    <string name="about_tagline">Play. Explore. Enjoy.</string>
+    <string name="seek_back_10">Back 10 seconds</string>
+    <string name="seek_forward_10">Forward 10 seconds</string>
+    <string name="fullscreen">Fullscreen</string>
+    <string name="lock_screen">Lock screen</string>
+    <string name="picture_in_picture">Picture in picture</string>
+</resources>

@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item name="primary" type="color">#0A84FF</item>
-    <item name="primary_dark" type="color">#000000</item>
-    <item name="accent" type="color">#38B6FF</item>
-    <color name="amoled_bg">#000000</color>
-    <color name="amoled_card">#0B0B0E</color>
-    <color name="amoled_card2">#141419</color>
-    <color name="amoled_nav">#000000</color>
+    <item name="primary" type="color">#8B3DFF</item>
+    <item name="primary_dark" type="color">#050507</item>
+    <item name="accent" type="color">#B26BFF</item>
+    <color name="amoled_bg">#050507</color>
+    <color name="amoled_card">#0D0D12</color>
+    <color name="amoled_card2">#17111F</color>
+    <color name="amoled_nav">#07070A</color>
+    <color name="amoled_border">#2A153F</color>
     <color name="text_primary">#FFFFFF</color>
-    <color name="text_muted">#8E8E93</color>
-    <color name="tint_normal">#ffffff</color>
-    <color name="tint_disabled">#3c3c3c</color>
+    <color name="text_muted">#A7A3B3</color>
+    <color name="tint_normal">#FFFFFF</color>
+    <color name="tint_disabled">#55505F</color>
     <color name="alpha_disabled">#85000000</color>
-    <color name="alpha24pct">#3c000000</color>
-    <color name="alpha12pct">#1e000000</color>
+    <color name="alpha24pct">#3C000000</color>
+    <color name="alpha12pct">#1E000000</color>
     <color name="tint_btn_bg_nofocus">#00000000</color>
-    <color name="tint_btn_bg_focused">#800A84FF</color>
-    <color name="tint_seekbar_bg">#334155</color>
-    <color name="nnf_light_separator_color">#1effffff</color>
-    <color name="nnf_dark_separator_color">#1effffff</color>
+    <color name="tint_btn_bg_focused">#668B3DFF</color>
+    <color name="tint_seekbar_bg">#3A2758</color>
+    <color name="nnf_light_separator_color">#241631</color>
+    <color name="nnf_dark_separator_color">#241631</color>
 </resources>

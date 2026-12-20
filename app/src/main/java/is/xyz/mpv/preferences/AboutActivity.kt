@@ -34,6 +34,7 @@ class AboutActivity : AppCompatActivity(), MPVLib.LogObserver {
             insets
         }
 
+        binding.versionText.text = BuildConfig.VERSION_NAME
         logs = "mpv-android ${BuildConfig.VERSION_NAME} / ${BuildConfig.VERSION_CODE} (${BuildConfig.BUILD_TYPE})\n"
 
         // create mpv context to capture version info from log
