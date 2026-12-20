@@ -93,3 +93,4 @@ msg "Building mpv-android"
 ./buildall.sh -n
 
 exit 0
+# premium build
