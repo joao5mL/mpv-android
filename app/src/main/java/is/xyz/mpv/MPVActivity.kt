@@ -330,6 +330,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             return
         }
 
+        saveRecent(filepath)
+
         player.addObserver(this)
         player.initialize(filesDir.path, cacheDir.path)
         player.playFile(filepath)
@@ -353,6 +355,30 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             Log.w(TAG, "AudioManager.generateAudioSessionId() returned error")
 
         volumeControlStream = STREAM_TYPE
+    }
+
+    /** Registra no historico real (Mídias Recentes) venha de onde vier. */
+    private fun saveRecent(filepath: String) {
+        try {
+            if (filepath.startsWith("memory://"))
+                return
+            val data = intent.data
+            val path = if (data?.scheme == "content") data.toString() else filepath
+            var title: String? = intent.getStringExtra("title")
+            if (title.isNullOrBlank() && data?.scheme == "content") {
+                contentResolver.query(data,
+                    arrayOf(android.provider.OpenableColumns.DISPLAY_NAME),
+                    null, null, null)?.use { c ->
+                    if (c.moveToFirst())
+                        title = c.getString(0)
+                }
+            }
+            if (title.isNullOrBlank())
+                title = Uri.decode(filepath).substringAfterLast('/').substringBefore('?')
+            Recents.save(this, path, title!!.ifBlank { filepath })
+        } catch (_: Exception) {
+            // historico nunca pode impedir a reproducao
+        }
     }
 
     private fun finishWithResult(code: Int, includeTimePos: Boolean = false) {

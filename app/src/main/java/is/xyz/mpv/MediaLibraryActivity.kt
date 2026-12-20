@@ -111,9 +111,26 @@ class MediaLibraryActivity : AppCompatActivity() {
                 .inflate(R.layout.item_media_card, parent, false)
             view.background = rounded(CARD_BG, CARD_BORDER, 16)
             view.clipToOutline = true
-            when (val item = displayItems[position]) {
+            val item = displayItems[position]
+            when (item) {
                 is MediaItem -> bindMedia(view, item)
                 is FolderItem -> bindFolder(view, item)
+            }
+            // Toque direto no cartao: o botao de menu focavel dentro do item
+            // impedia o OnItemClick do GridView de disparar.
+            view.setOnClickListener {
+                when (item) {
+                    is MediaItem -> play(item)
+                    is FolderItem -> {
+                        selectedFolder = item
+                        applyDisplay()
+                    }
+                }
+            }
+            view.setOnLongClickListener {
+                val media = item as? MediaItem
+                if (media != null) showMediaMenu(view, media)
+                media != null
             }
             return view
         }
@@ -612,6 +629,7 @@ class MediaLibraryActivity : AppCompatActivity() {
     // ---------------------------------------------------------------- actions
 
     private fun play(item: MediaItem) {
+        Recents.save(this, item.uri.toString(), item.name)
         val intent = Intent(this, MPVActivity::class.java).apply {
             action = Intent.ACTION_VIEW
             data = item.uri
